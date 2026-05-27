@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pykoreader"
+version = "0.1.0"
+description = "KOReader telemetry snapshot model and Home Assistant command protocol (parsing, command builders, coalescing command queue)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Hudson Brendon", email = "contato.hudsonbrendon@gmail.com" }]
+keywords = ["koreader", "kindle", "home-assistant", "telemetry"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/hudsonbrendon/pykoreader"
+Repository = "https://github.com/hudsonbrendon/pykoreader"
+"Home Assistant integration" = "https://github.com/hudsonbrendon/ha-koreader"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pykoreader"]

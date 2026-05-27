@@ -1,3 +1,5 @@
+import pytest
+
 from pykoreader.commands import (
     CommandQueue,
     MAX_QUEUED_COMMANDS,
@@ -53,3 +55,9 @@ def test_pending_is_a_copy():
     q.add(page_turn(1))
     q.pending.clear()
     assert len(q) == 1
+
+
+def test_add_rejects_command_without_type():
+    q = CommandQueue()
+    with pytest.raises(ValueError):
+        q.add({"value": 1})

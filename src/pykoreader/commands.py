@@ -60,6 +60,8 @@ def show_message(text: str, timeout: int | None = None) -> Command:
 
 # Types whose latest value wins (idempotent): a new one replaces the pending one
 # of the same type. PAGE_TURN is excluded — each turn is a discrete event.
+# SHOW_MESSAGE is also excluded: each message is a distinct notification, so the
+# device should display all queued messages, not just the latest one.
 COALESCE_TYPES = frozenset(
     {
         SET_FRONTLIGHT,
@@ -89,9 +91,12 @@ class CommandQueue:
         self._max = max_size
 
     def add(self, command: Command) -> None:
-        if command["type"] in COALESCE_TYPES:
+        command_type = command.get("type")
+        if command_type is None:
+            raise ValueError("command must have a 'type' key")
+        if command_type in COALESCE_TYPES:
             self._items = [
-                c for c in self._items if c.get("type") != command["type"]
+                c for c in self._items if c.get("type") != command_type
             ]
         self._items.append(command)
         if len(self._items) > self._max:

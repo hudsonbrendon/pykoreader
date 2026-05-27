@@ -51,7 +51,7 @@ class Snapshot:
     total_time_min: int | None = None
     annotations_count: int | None = None
 
-    last_seen: str | None = None
+    last_seen: str | None = None  # snapshot timestamp string, as sent by the plugin
 
     # Forward-compatibility: any payload key not declared above.
     extra: dict[str, Any] = field(default_factory=dict)

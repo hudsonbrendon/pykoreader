@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pykoreader"
-version = "0.1.0"
+version = "0.2.0"
 description = "KOReader telemetry snapshot model and Home Assistant command protocol (parsing, command builders, coalescing command queue)."
 readme = "README.md"
 requires-python = ">=3.11"

@@ -50,6 +50,11 @@ class Snapshot:
     session_time_min: int | None = None
     total_time_min: int | None = None
     annotations_count: int | None = None
+    highlights_count: int | None = None
+    notes_count: int | None = None
+
+    # Device / software
+    koreader_version: str | None = None
 
     last_seen: str | None = None  # snapshot timestamp string, as sent by the plugin
 

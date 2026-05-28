@@ -14,6 +14,11 @@ SET_FRONTLIGHT_POWER = "set_frontlight_power"
 PAGE_TURN = "page_turn"
 GOTO_PAGE = "goto_page"
 REFRESH = "refresh"
+GOTO_CHAPTER = "goto_chapter"
+TOGGLE_BOOKMARK = "toggle_bookmark"
+SET_DARK_MODE = "set_dark_mode"
+SUSPEND = "suspend"
+RESTART = "restart"
 
 Command = dict[str, Any]
 
@@ -43,6 +48,27 @@ def goto_page(page: int) -> Command:
     return {"type": GOTO_PAGE, "value": page}
 
 
+def goto_chapter(direction: int) -> Command:
+    """direction: +1 next chapter, -1 previous chapter."""
+    return {"type": GOTO_CHAPTER, "value": direction}
+
+
+def toggle_bookmark() -> Command:
+    return {"type": TOGGLE_BOOKMARK}
+
+
+def set_dark_mode(on: bool) -> Command:
+    return {"type": SET_DARK_MODE, "value": on}
+
+
+def suspend() -> Command:
+    return {"type": SUSPEND}
+
+
+def restart() -> Command:
+    return {"type": RESTART}
+
+
 def refresh() -> Command:
     return {"type": REFRESH}
 
@@ -59,9 +85,9 @@ def show_message(text: str, timeout: int | None = None) -> Command:
 
 
 # Types whose latest value wins (idempotent): a new one replaces the pending one
-# of the same type. PAGE_TURN is excluded — each turn is a discrete event.
-# SHOW_MESSAGE is also excluded: each message is a distinct notification, so the
-# device should display all queued messages, not just the latest one.
+# of the same type. PAGE_TURN / GOTO_CHAPTER / TOGGLE_BOOKMARK are excluded — each
+# is a discrete event. SHOW_MESSAGE is also excluded: each message is a distinct
+# notification, so the device should display all queued messages, not just the latest.
 COALESCE_TYPES = frozenset(
     {
         SET_FRONTLIGHT,
@@ -71,6 +97,9 @@ COALESCE_TYPES = frozenset(
         SET_FRONTLIGHT_POWER,
         REFRESH,
         GOTO_PAGE,
+        SET_DARK_MODE,
+        SUSPEND,
+        RESTART,
     }
 )
 

@@ -11,6 +11,33 @@ def test_command_type_constants():
     assert c.PAGE_TURN == "page_turn"
     assert c.GOTO_PAGE == "goto_page"
     assert c.REFRESH == "refresh"
+    assert c.GOTO_CHAPTER == "goto_chapter"
+    assert c.TOGGLE_BOOKMARK == "toggle_bookmark"
+    assert c.SET_DARK_MODE == "set_dark_mode"
+    assert c.SUSPEND == "suspend"
+    assert c.RESTART == "restart"
+
+
+def test_control_builders():
+    assert c.goto_chapter(1) == {"type": "goto_chapter", "value": 1}
+    assert c.goto_chapter(-1) == {"type": "goto_chapter", "value": -1}
+    assert c.toggle_bookmark() == {"type": "toggle_bookmark"}
+    assert c.set_dark_mode(True) == {"type": "set_dark_mode", "value": True}
+    assert c.set_dark_mode(False) == {"type": "set_dark_mode", "value": False}
+    assert c.suspend() == {"type": "suspend"}
+    assert c.restart() == {"type": "restart"}
+
+
+def test_set_dark_mode_coalesces_but_goto_chapter_does_not():
+    q = c.CommandQueue()
+    q.add(c.set_dark_mode(True))
+    q.add(c.set_dark_mode(False))
+    q.add(c.goto_chapter(1))
+    q.add(c.goto_chapter(1))
+    pending = q.pending
+    assert pending.count({"type": "set_dark_mode", "value": False}) == 1
+    assert {"type": "set_dark_mode", "value": True} not in pending
+    assert pending.count({"type": "goto_chapter", "value": 1}) == 2
 
 
 def test_value_builders():

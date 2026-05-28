@@ -33,6 +33,19 @@ def test_missing_fields_default_to_none():
     assert snap.warmth is None
 
 
+def test_maps_new_telemetry_fields():
+    snap = Snapshot.from_payload(
+        {
+            "koreader_version": "v2024.04",
+            "highlights_count": 9,
+            "notes_count": 3,
+        }
+    )
+    assert snap.koreader_version == "v2024.04"
+    assert snap.highlights_count == 9
+    assert snap.notes_count == 3
+
+
 def test_unknown_keys_go_to_extra():
     snap = Snapshot.from_payload({"reading": True, "future_field": 123})
     assert snap.extra == {"future_field": 123}

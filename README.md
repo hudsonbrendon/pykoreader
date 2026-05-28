@@ -37,7 +37,7 @@ print(queue.drain())                         # returns pending commands and clea
 
 - `Snapshot` / `Snapshot.from_payload(mapping)` — typed telemetry fields; unknown keys kept in `.extra`.
 - `parse_payload(raw)` — validate a decoded body is an object and return a `Snapshot` (raises `ValueError` otherwise).
-- `commands` — builders: `set_frontlight`, `set_warmth`, `set_frontlight_power`, `set_wifi`, `page_turn`, `goto_page`, `refresh`, `sync_now`, `show_message`; plus type constants and `COALESCE_TYPES`.
+- `commands` — builders: `set_frontlight`, `set_warmth`, `set_frontlight_power`, `set_wifi`, `page_turn`, `goto_page`, `goto_chapter`, `toggle_bookmark`, `set_dark_mode`, `suspend`, `restart`, `refresh`, `sync_now`, `show_message`; plus type constants and `COALESCE_TYPES`.
 - `CommandQueue` — `add(command)`, `drain()`, `pending`, `len()`. Coalesces idempotent types (last-write-wins), caps at `MAX_QUEUED_COMMANDS`.
 
 ## License
